@@ -1,0 +1,22 @@
+{
+  "source": "https://github.com/mattpocock/skills",
+  "commit": "bbadaa631c37af594e5a05c9cefacd9956136b18",
+  "license": "MIT",
+  "license_file": "LICENSE-mattpocock-skills.txt",
+  "imported": {
+    "engineering": "all skill directories at skills/engineering",
+    "productivity": [
+      "grilling",
+      "handoff",
+      "teach",
+      "to-questionnaire",
+      "wait-what",
+      "writing-for-agents"
+    ]
+  },
+  "preserved_local_skill": "grill-me",
+  "compatibility_adaptations": [
+    "Removed Claude-only disable-model-invocation and argument-hint frontmatter keys.",
+    "Removed explicit-only Codex invocation policy so engineering-flow can route to specialist skills automatically."
+  ]
+}

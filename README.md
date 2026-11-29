@@ -6,6 +6,8 @@ Both tools read the same format, so one source serves both.
 
 ## Skills
 
+Every software-engineering session is routed first through `engineering-flow`. The gateway selects a proportional path through the Matt Pocock engineering skills, while preserving the existing personal and repository-specific skills.
+
 | Skill | What it does |
 |---|---|
 | `deepread` | Deep reading: claims, evidence, knowledge map, Feynman explanation, recall |
@@ -26,13 +28,25 @@ Both tools read the same format, so one source serves both.
 | `floorplan` | Interactive architecture map of an app (Node ≥ 18) |
 | `graphify` | Knowledge graph over code and documents (needs the `graphify` CLI: `uv tool install graphifyy`) |
 | `bestpaper-writing` | Draft or rewrite title, Abstract, Introduction, Method, Experiments and figures of an ML/CV paper in the style of CVPR/ICCV/NeurIPS award papers; includes the CVPR 2027 LaTeX kit |
+| `obsidian-markdown` | Obsidian Flavored Markdown: wikilinks, embeds, callouts, properties |
+| `obsidian-bases` | Obsidian Bases (`.base`): database-like views, filters, formulas |
+| `json-canvas` | JSON Canvas (`.canvas`): mind maps, flowcharts, visual boards |
+| `defuddle` | Web page → clean Markdown before ingest (needs `npm i -g defuddle`) |
+| `literature-search-arxiv` | Search arXiv, get metadata/abstracts, download PDFs or LaTeX sources (via `uv run`) |
+| `literature-search-openalex` | OpenAlex: papers, authors, citations, DOIs, bibliometrics (optional `OPENALEX_API_KEY`; `download-pdf` costs $0.01/request) |
+| `literature-search-europepmc` | Europe PMC: biomedical literature and open-access full texts |
+| `credentials` | Safe protocol for API keys in `~/.env` without printing them (used by the OpenAlex skill) |
 | `repo-polish` | De-vibe-code a repo: audit structure, AI-style comments, dead code, junk files and README; fix approved items without changing behavior |
 
 ### External sources
 
+- `engineering-flow` is the local mandatory router. The engineering suite plus its productivity dependencies are vendored from [mattpocock/skills](https://github.com/mattpocock/skills) at the commit recorded in `mattpocock-skills-source.json` (MIT, see `LICENSE-mattpocock-skills.txt`). The existing local `grill-me` adaptation is preserved. Check for upstream changes with `scripts/update-mattpocock-skills.ps1`; apply only after review with `-Apply`.
+
 - `codex-first`, `skill-cleaner`, `markdown-converter`, `video-transcript-downloader`, `oracle`, `create-cli`, `github-deep-review`, `project-structure`: from [steipete/agent-scripts](https://github.com/steipete/agent-scripts) (MIT, see `LICENSE-steipete-agent-scripts.txt`), adapted for Windows and Linux; `codex-first` and `skill-cleaner` rewritten.
 - `repo-polish`: adapted from `deep-refactor` / `doc-refactor` in [cedricfarinazzo/agile-skills](https://github.com/cedricfarinazzo/agile-skills) (MIT), slimmed down for personal and research repos; `scripts/audit.py` is new.
 - `bestpaper-writing`: [gulucaptain/Best-Paper-Writing-Skill](https://github.com/gulucaptain/Best-Paper-Writing-Skill) (CC BY 4.0; parts MIT, see the skill's `NOTICE.md`), with the CVPR 2027 template and `PAPER_LIST.md` moved into the skill folder.
+- `obsidian-markdown`, `obsidian-bases`, `json-canvas`, `defuddle`: [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) @b110b2f (MIT, see `LICENSE-obsidian-skills.txt`), unchanged.
+- `literature-search-arxiv`, `literature-search-openalex`, `literature-search-europepmc`, `credentials`: [google-deepmind/science-skills](https://github.com/google-deepmind/science-skills) @370f8f3 (Apache-2.0, see `LICENSE-deepmind-science-skills.txt`), folders renamed to kebab-case to match their `name:`.
 - `floorplan`: [haydenschmitty/floorplan](https://github.com/haydenschmitty/floorplan) v0.11.0 (MIT).
 - `graphify`: [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) v0.9.115, Windows variant (MIT/Apache-2.0). On Windows, do not run `graphify install`: the skill is managed here.
 

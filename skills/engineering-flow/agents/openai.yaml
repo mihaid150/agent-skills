@@ -1,0 +1,4 @@
+interface:
+  display_name: "Engineering Flow"
+  short_description: "Mandatory proportional gateway for engineering work"
+  default_prompt: "Route this engineering task through the smallest complete workflow, then verify and review it."
